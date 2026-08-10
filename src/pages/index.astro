@@ -13,21 +13,25 @@ const services = [
     title: 'rTMS／TBS 腦刺激治療',
     desc: '非侵入性腦刺激治療，適用於憂鬱症、部分頑固型焦慮等狀況，作為藥物治療以外的選擇。',
     href: '/services/rtms-tbs/',
+    icon: '/images/articles/rtms-vs-tbs-comparison.svg',
   },
   {
     title: '自律神經檢測',
     desc: '透過心率變異度等檢測評估自律神經功能，協助釐清失眠、心悸、腸胃不適等身心症狀成因。',
     href: '/services/autonomic-nervous-test/',
+    icon: '/images/articles/autonomic-nervous-system-hrv-report.svg',
   },
   {
     title: '心理治療與正念',
     desc: '針對焦慮、憂鬱、壓力調適提供結構化心理治療與正念訓練，藥物與非藥物並重。',
     href: '/services/psychotherapy/',
+    icon: '/images/articles/mindfulness-for-anxiety-insomnia.svg',
   },
   {
     title: '兒童身心科評估與治療',
     desc: '注意力不足過動症（ADHD）、拒學症、情緒發展評估，結合兒童職能治療與心理治療資源。',
     href: '/services/child-therapy/',
+    icon: '/images/articles/child-adhd-school-refusal.svg',
   },
 ];
 
@@ -49,7 +53,7 @@ const keywordCloud = [
 >
   <section class="hero section">
     <div class="container hero__inner">
-      <div>
+      <div class="hero__text">
         <p class="tag">彰化市・和美鎮 身心科／精神科</p>
         <h1>吳維哲醫師 身心科專業門診</h1>
         <p class="hero__lead">
@@ -61,6 +65,7 @@ const keywordCloud = [
           <a class="btn btn--outline" href="/services/">了解服務項目</a>
         </div>
       </div>
+      <img class="hero__image" src="/images/hero.svg" alt="身心健康與大腦保健意象插圖" width="360" height="270" />
     </div>
   </section>
 
@@ -70,9 +75,12 @@ const keywordCloud = [
       <p class="muted">從藥物治療、非侵入性腦刺激治療到心理治療與正念訓練，依個別狀況規劃合適方案。</p>
       <div class="grid grid--2">
         {services.map((s) => (
-          <a class="card" href={s.href}>
-            <h3>{s.title}</h3>
-            <p class="muted">{s.desc}</p>
+          <a class="card service-card" href={s.href}>
+            <img src={s.icon} alt="" width="56" height="56" />
+            <div>
+              <h3>{s.title}</h3>
+              <p class="muted">{s.desc}</p>
+            </div>
           </a>
         ))}
       </div>
@@ -85,6 +93,7 @@ const keywordCloud = [
       <div class="grid grid--3">
         {articles.map((article) => (
           <a class="card" href={`/articles/${article.id}/`}>
+            <img src={`/images/articles/${article.id}.svg`} alt="" width="64" height="64" style="border-radius: 50%; margin-bottom: 0.75rem;" />
             <h3>{article.data.title}</h3>
             <p class="muted">{article.data.description}</p>
           </a>
@@ -110,7 +119,21 @@ const keywordCloud = [
   }
 
   .hero__inner {
-    max-width: 46rem;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .hero__text {
+    flex: 1 1 24rem;
+    max-width: 34rem;
+  }
+
+  .hero__image {
+    flex: 1 1 16rem;
+    max-width: 22rem;
+    width: 100%;
+    height: auto;
   }
 
   .hero__lead {
@@ -123,5 +146,15 @@ const keywordCloud = [
     gap: 1rem;
     flex-wrap: wrap;
     margin-top: 1.5rem;
+  }
+
+  .service-card {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .service-card img {
+    flex-shrink: 0;
   }
 </style>

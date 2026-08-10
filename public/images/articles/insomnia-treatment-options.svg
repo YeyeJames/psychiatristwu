@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="失眠與睡眠示意圖">
+  <circle cx="120" cy="120" r="118" fill="#eef5f4"/>
+  <circle cx="120" cy="120" r="118" fill="none" stroke="#d8e6e5" stroke-width="2"/>
+  <path d="M138,72 A52,52 0 1 0 138,178 A40,40 0 1 1 138,72 Z" fill="#0a4f4c"/>
+  <path d="M68,90 L72,98 L80,102 L72,106 L68,114 L64,106 L56,102 L64,98 Z" fill="#c9973f"/>
+  <path d="M172,150 L175,156 L181,159 L175,162 L172,168 L169,162 L163,159 L169,156 Z" fill="#c9973f"/>
+  <path d="M96,60 L98,65 L103,67 L98,69 L96,74 L94,69 L89,67 L94,65 Z" fill="#c9973f"/>
+</svg>

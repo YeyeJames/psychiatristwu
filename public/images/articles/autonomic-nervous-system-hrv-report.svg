@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="自律神經檢測與心率變異度示意圖">
+  <circle cx="120" cy="120" r="118" fill="#eef5f4"/>
+  <circle cx="120" cy="120" r="118" fill="none" stroke="#d8e6e5" stroke-width="2"/>
+  <path d="M45,130
+           L75,130
+           L88,105
+           L100,150
+           L112,90
+           L128,155
+           L140,130
+           L155,130
+           L165,115
+           L175,130
+           L195,130"
+        fill="none" stroke="#0a4f4c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="90" r="6" fill="#c9973f"/>
+  <circle cx="165" cy="115" r="5" fill="#c9973f"/>
+</svg>

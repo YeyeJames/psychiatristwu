@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="大腦保健與記憶力示意圖">
+  <circle cx="120" cy="120" r="118" fill="#eef5f4"/>
+  <circle cx="120" cy="120" r="118" fill="none" stroke="#d8e6e5" stroke-width="2"/>
+  <path d="M80,145
+           C58,140 58,108 76,100
+           C74,82 92,70 108,76
+           C116,64 140,64 148,78
+           C168,76 182,96 172,112
+           C186,122 182,146 164,150
+           C160,164 138,170 126,158
+           C112,168 88,162 80,145 Z"
+        fill="none" stroke="#0a4f4c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M118,76 C118,100 106,110 118,132" fill="none" stroke="#0a4f4c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M120,60 C124,44 140,40 148,50 C156,44 168,52 164,64 C172,68 170,82 158,82 C156,92 140,92 136,80"
+        fill="#c9973f"/>
+  <line x1="120" y1="76" x2="128" y2="62" stroke="#c9973f" stroke-width="5" stroke-linecap="round"/>
+</svg>

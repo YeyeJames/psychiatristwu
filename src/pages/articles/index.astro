@@ -27,14 +27,30 @@ const dateFormatter = new Intl.DateTimeFormat('zh-TW', { year: 'numeric', month:
 
       <div class="grid grid--2" style="margin-top: 2rem;">
         {articles.map((article) => (
-          <a class="card" href={`/articles/${article.id}/`}>
-            <p class="muted" style="font-size: 0.85rem;">{dateFormatter.format(article.data.pubDate)}</p>
-            <h3>{article.data.title}</h3>
-            <p class="muted">{article.data.description}</p>
-            <div>{article.data.keywords.slice(0, 4).map((k) => <span class="tag">{k}</span>)}</div>
+          <a class="card article-card" href={`/articles/${article.id}/`}>
+            <img class="article-card__thumb" src={`/images/articles/${article.id}.svg`} alt="" width="72" height="72" />
+            <div>
+              <p class="muted" style="font-size: 0.85rem;">{dateFormatter.format(article.data.pubDate)}</p>
+              <h3>{article.data.title}</h3>
+              <p class="muted">{article.data.description}</p>
+              <div>{article.data.keywords.slice(0, 4).map((k) => <span class="tag">{k}</span>)}</div>
+            </div>
           </a>
         ))}
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .article-card {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .article-card__thumb {
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+</style>

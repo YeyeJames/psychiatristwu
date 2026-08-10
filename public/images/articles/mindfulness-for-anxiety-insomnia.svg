@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="正念練習示意圖">
+  <circle cx="120" cy="120" r="118" fill="#eef5f4"/>
+  <circle cx="120" cy="120" r="118" fill="none" stroke="#d8e6e5" stroke-width="2"/>
+  <g fill="#0a4f4c">
+    <path d="M120,60 C132,80 132,104 120,116 C108,104 108,80 120,60 Z"/>
+    <path d="M120,60 C132,80 132,104 120,116 C108,104 108,80 120,60 Z" transform="rotate(45 120 100)"/>
+    <path d="M120,60 C132,80 132,104 120,116 C108,104 108,80 120,60 Z" transform="rotate(90 120 100)"/>
+    <path d="M120,60 C132,80 132,104 120,116 C108,104 108,80 120,60 Z" transform="rotate(135 120 100)"/>
+    <path d="M120,60 C132,80 132,104 120,116 C108,104 108,80 120,60 Z" transform="rotate(180 120 100)"/>
+    <path d="M120,60 C132,80 132,104 120,116 C108,104 108,80 120,60 Z" transform="rotate(225 120 100)"/>
+    <path d="M120,60 C132,80 132,104 120,116 C108,104 108,80 120,60 Z" transform="rotate(270 120 100)"/>
+    <path d="M120,60 C132,80 132,104 120,116 C108,104 108,80 120,60 Z" transform="rotate(315 120 100)"/>
+  </g>
+  <circle cx="120" cy="100" r="10" fill="#c9973f"/>
+  <g fill="none" stroke="#0a4f4c" stroke-width="5" stroke-linecap="round">
+    <path d="M80,160 Q120,175 160,160"/>
+    <path d="M85,175 Q120,187 155,175"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="更年期與自律神經示意圖">
+  <circle cx="120" cy="120" r="118" fill="#eef5f4"/>
+  <circle cx="120" cy="120" r="118" fill="none" stroke="#d8e6e5" stroke-width="2"/>
+  <line x1="120" y1="80" x2="120" y2="140" stroke="#0a4f4c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M120,88 C90,60 55,72 60,100 C63,120 95,120 120,100"
+        fill="none" stroke="#0a4f4c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M120,88 C150,60 185,72 180,100 C177,120 145,120 120,100"
+        fill="none" stroke="#0a4f4c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M120,105 C100,128 70,124 78,145 C84,160 108,155 120,132"
+        fill="none" stroke="#c9973f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M120,105 C140,128 170,124 162,145 C156,160 132,155 120,132"
+        fill="none" stroke="#c9973f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M75,175 Q95,163 115,175 T155,175" fill="none" stroke="#0a4f4c" stroke-width="5" stroke-linecap="round"/>
+</svg>

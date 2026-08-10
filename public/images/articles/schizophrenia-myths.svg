@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="思覺失調症與治療指引示意圖">
+  <circle cx="120" cy="120" r="118" fill="#eef5f4"/>
+  <circle cx="120" cy="120" r="118" fill="none" stroke="#d8e6e5" stroke-width="2"/>
+  <path d="M108,170 L112,90 L128,90 L132,170 Z" fill="none" stroke="#0a4f4c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M104,90 L136,90 L130,74 L110,74 Z" fill="#0a4f4c"/>
+  <line x1="104" y1="170" x2="136" y2="170" stroke="#0a4f4c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M120,74 L150,50 M120,74 L165,68 M120,74 L155,88" fill="none" stroke="#c9973f" stroke-width="5" stroke-linecap="round"/>
+  <g fill="none" stroke="#0a4f4c" stroke-width="5" stroke-linecap="round">
+    <path d="M55,150 Q65,143 75,150 T95,150" />
+    <path d="M150,160 Q160,153 170,160 T190,160" />
+  </g>
+</svg>

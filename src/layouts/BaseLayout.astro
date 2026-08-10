@@ -13,6 +13,8 @@ interface Props {
   noindex?: boolean;
   /** Pass true when `title` is already a complete page title (e.g. the homepage). */
   titleIsFull?: boolean;
+  /** Path to a social-share image (e.g. /images/articles/slug.svg). */
+  image?: string;
 }
 
 const {
@@ -23,9 +25,11 @@ const {
   jsonLd,
   noindex = false,
   titleIsFull = false,
+  image,
 } = Astro.props;
 
 const canonicalURL = new URL(path, SITE.url).toString();
+const imageURL = image ? new URL(image, SITE.url).toString() : undefined;
 const pageTitle = titleIsFull ? title : `${title}｜${SITE.shortName}`;
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
@@ -47,10 +51,12 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:locale" content="zh_TW" />
+    {imageURL && <meta property="og:image" content={imageURL} />}
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content={imageURL ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
+    {imageURL && <meta name="twitter:image" content={imageURL} />}
 
     <meta name="author" content={SITE.physician} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

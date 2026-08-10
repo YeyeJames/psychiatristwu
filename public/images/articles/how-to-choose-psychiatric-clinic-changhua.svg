@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="挑選身心科診所示意圖">
+  <circle cx="120" cy="120" r="118" fill="#eef5f4"/>
+  <circle cx="120" cy="120" r="118" fill="none" stroke="#d8e6e5" stroke-width="2"/>
+  <path d="M120,60
+           C95,60 78,80 78,103
+           C78,132 120,178 120,178
+           C120,178 162,132 162,103
+           C162,80 145,60 120,60 Z"
+        fill="none" stroke="#0a4f4c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="120" cy="103" r="22" fill="#eef5f4" stroke="#0a4f4c" stroke-width="6"/>
+  <path d="M110,103 L118,111 L133,94" fill="none" stroke="#c9973f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

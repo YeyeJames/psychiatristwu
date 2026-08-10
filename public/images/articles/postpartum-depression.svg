@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="產後憂鬱與母嬰身心示意圖">
+  <circle cx="120" cy="120" r="118" fill="#eef5f4"/>
+  <circle cx="120" cy="120" r="118" fill="none" stroke="#d8e6e5" stroke-width="2"/>
+  <path d="M70,110 C55,150 85,178 120,178 C155,178 185,150 170,110"
+        fill="none" stroke="#0a4f4c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M120,130 C120,118 105,112 100,122 C96,130 104,140 120,150 C136,140 144,130 140,122 C135,112 120,118 120,130 Z"
+        fill="#c9973f"/>
+  <path d="M120,64 L123,71 L130,73 L123,75 L120,82 L117,75 L110,73 L117,71 Z" fill="#c9973f"/>
+</svg>

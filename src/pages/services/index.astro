@@ -8,24 +8,28 @@ const services = [
     desc: '非侵入性腦刺激治療技術，作為藥物治療反應不佳個案的輔助或替代選擇。',
     href: '/services/rtms-tbs/',
     tags: ['rTMS', 'TBS', '憂鬱症'],
+    icon: '/images/articles/rtms-vs-tbs-comparison.svg',
   },
   {
     title: '自律神經檢測',
     desc: '客觀量化評估自律神經功能，協助釐清失眠、心悸、腸胃不適、腦神經衰弱等症狀成因。',
     href: '/services/autonomic-nervous-test/',
     tags: ['自律神經檢測', '自律神經失調', '腦神經衰弱'],
+    icon: '/images/articles/autonomic-nervous-system-hrv-report.svg',
   },
   {
     title: '心理治療與正念',
     desc: '結構化心理治療搭配正念訓練，協助焦慮、憂鬱、壓力調適與失眠的非藥物治療需求。',
     href: '/services/psychotherapy/',
     tags: ['心理治療', '正念', '失眠免吃藥'],
+    icon: '/images/articles/mindfulness-for-anxiety-insomnia.svg',
   },
   {
     title: '兒童身心科評估與治療',
     desc: '注意力不足過動症（ADHD）、拒學症、情緒發展評估，並整合兒童職能治療與心理治療資源。',
     href: '/services/child-therapy/',
     tags: ['注意力不足', '過動', '拒學症', '兒童職能治療', '兒童心理治療'],
+    icon: '/images/articles/child-adhd-school-refusal.svg',
   },
 ];
 ---
@@ -47,13 +51,28 @@ const services = [
 
       <div class="grid grid--2" style="margin-top: 2rem;">
         {services.map((s) => (
-          <a class="card" href={s.href}>
-            <h3>{s.title}</h3>
-            <p class="muted">{s.desc}</p>
-            <div>{s.tags.map((t) => <span class="tag">{t}</span>)}</div>
+          <a class="card service-card" href={s.href}>
+            <img src={s.icon} alt="" width="56" height="56" />
+            <div>
+              <h3>{s.title}</h3>
+              <p class="muted">{s.desc}</p>
+              <div>{s.tags.map((t) => <span class="tag">{t}</span>)}</div>
+            </div>
           </a>
         ))}
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .service-card {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .service-card img {
+    flex-shrink: 0;
+  }
+</style>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="躁鬱症情緒波動示意圖">
+  <circle cx="120" cy="120" r="118" fill="#eef5f4"/>
+  <circle cx="120" cy="120" r="118" fill="none" stroke="#d8e6e5" stroke-width="2"/>
+  <path d="M40,130 C60,80 90,80 110,130 C130,180 160,180 180,130 C190,105 195,90 200,80"
+        fill="none" stroke="#0a4f4c" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="75" cy="88" r="16" fill="#c9973f"/>
+  <g stroke="#c9973f" stroke-width="4" stroke-linecap="round">
+    <line x1="75" y1="62" x2="75" y2="54" />
+    <line x1="97" y1="88" x2="105" y2="88" />
+    <line x1="90" y1="70" x2="96" y2="64" />
+    <line x1="60" y1="70" x2="54" y2="64" />
+  </g>
+  <path d="M158,158 A16,16 0 1 0 158,190 A12,12 0 1 1 158,158 Z" fill="#0a4f4c"/>
+</svg>

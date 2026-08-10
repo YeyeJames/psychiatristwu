@@ -34,6 +34,8 @@ const jsonLd = [
 if (article.data.faq.length > 0) {
   jsonLd.push(faqSchema(article.data.faq));
 }
+
+const image = `/images/articles/${article.id}.svg`;
 ---
 
 <BaseLayout
@@ -41,11 +43,13 @@ if (article.data.faq.length > 0) {
   description={article.data.description}
   keywords={article.data.keywords}
   path={`/articles/${article.id}/`}
+  image={image}
   jsonLd={jsonLd}
 >
   <article class="section">
     <div class="container container--article">
       <p class="breadcrumb"><a href="/">首頁</a> / <a href="/articles/">衛教文章</a> / {article.data.title}</p>
+      <img class="article-hero" src={image} alt={article.data.title} width="200" height="200" />
       <h1>{article.data.title}</h1>
       <p class="muted">
         {dateFormatter.format(article.data.pubDate)}
@@ -76,6 +80,13 @@ if (article.data.faq.length > 0) {
 <style>
   .container--article {
     max-width: 42rem;
+  }
+
+  .article-hero {
+    width: 8rem;
+    height: 8rem;
+    margin: 0 auto 1.5rem;
+    display: block;
   }
 
   .prose :global(h2) {
