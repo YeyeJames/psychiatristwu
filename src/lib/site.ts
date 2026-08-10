@@ -4,11 +4,11 @@ export const SITE = {
   clinicName: '好事彰化身心醫學診所',
   shortName: '吳維哲醫師',
   physician: '吳維哲 醫師',
-  physicianRole: '現職 院長',
+  physicianRole: '現職 負責醫師',
   locale: 'zh-Hant',
   description:
-    '吳維哲醫師身心科專業團隊，提供失眠、焦慮、憂鬱、自律神經失調、rTMS／TBS 腦刺激治療、自律神經檢測、兒童注意力與情緒發展等身心科／精神科專業評估與治療，服務彰化市、和美鎮及鄰近台中地區民眾。',
-  region: '彰化・鄰近台中',
+    '吳維哲醫師身心科專業團隊，提供失眠、焦慮、憂鬱、自律神經失調、rTMS／TBS 腦刺激治療、自律神經檢測、兒童注意力與情緒發展等身心科／精神科專業評估與治療，服務彰化市、和美鎮地區民眾。',
+  region: '彰化市・和美鎮',
   // TODO：電話待確認補上
   address: {
     streetAddress: '民生路233號',

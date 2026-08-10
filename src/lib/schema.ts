@@ -24,7 +24,7 @@ export function physicianSchema() {
       name: SITE.clinicName,
     },
     address: postalAddress(),
-    areaServed: ['彰化縣', '台中市'],
+    areaServed: ['彰化縣'],
   };
 }
 
@@ -37,7 +37,7 @@ export function medicalOrganizationSchema() {
     ...(SITE.telephone ? { telephone: SITE.telephone } : {}),
     medicalSpecialty: 'Psychiatric',
     address: postalAddress(),
-    areaServed: ['彰化縣', '台中市'],
+    areaServed: ['彰化縣'],
   };
 }
 
