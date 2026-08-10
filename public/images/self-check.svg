@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="自我檢測量表示意圖">
+  <circle cx="120" cy="120" r="118" fill="#eef5f4"/>
+  <circle cx="120" cy="120" r="118" fill="none" stroke="#d8e6e5" stroke-width="2"/>
+  <rect x="72" y="66" width="96" height="120" rx="10" fill="none" stroke="#0a4f4c" stroke-width="7"/>
+  <rect x="100" y="58" width="40" height="16" rx="6" fill="#0a4f4c"/>
+  <g stroke="#0a4f4c" stroke-width="6" stroke-linecap="round">
+    <path d="M90,110 L98,118 L112,102" fill="none" stroke="#c9973f"/>
+    <line x1="124" y1="110" x2="150" y2="110"/>
+    <path d="M90,140 L98,148 L112,132" fill="none" stroke="#c9973f"/>
+    <line x1="124" y1="140" x2="150" y2="140"/>
+    <path d="M90,168 L98,176 L112,160" fill="none" stroke="#c9973f"/>
+    <line x1="124" y1="168" x2="150" y2="168"/>
+  </g>
+</svg>

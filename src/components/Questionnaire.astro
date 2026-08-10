@@ -1,0 +1,162 @@
+---
+interface Range {
+  min: number;
+  max: number;
+  label: string;
+  desc: string;
+}
+
+interface Props {
+  id: string;
+  questions: string[];
+  maxScore: number;
+  ranges: Range[];
+  /** 0-based index of a question that should trigger an immediate crisis message if answered > 0 (e.g. self-harm item). */
+  flagQuestionIndex?: number;
+  flagMessage?: string;
+}
+
+const { id, questions, maxScore, ranges, flagQuestionIndex, flagMessage } = Astro.props;
+
+const options = [
+  { value: 0, label: '完全不會' },
+  { value: 1, label: '好幾天' },
+  { value: 2, label: '一半以上的天數' },
+  { value: 3, label: '幾乎每天' },
+];
+---
+
+<form class="questionnaire" data-questionnaire={id} data-max-score={maxScore} data-flag-index={flagQuestionIndex ?? -1}>
+  <p class="muted">在過去兩週內，您受到下列問題困擾的頻率有多少？</p>
+  <ol class="questionnaire__list">
+    {questions.map((q, i) => (
+      <li class="questionnaire__item">
+        <p class="questionnaire__question">{q}</p>
+        <div class="questionnaire__options">
+          {options.map((opt) => (
+            <label class="questionnaire__option">
+              <input type="radio" name={`q${i}`} value={opt.value} required />
+              <span>{opt.label}</span>
+            </label>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <button type="submit" class="btn">看結果</button>
+
+  <div class="questionnaire__result" hidden>
+    <p class="questionnaire__score"></p>
+    <p class="questionnaire__interpretation"></p>
+    {flagMessage && <p class="questionnaire__flag disclaimer" hidden>{flagMessage}</p>}
+  </div>
+
+  <p class="questionnaire__error disclaimer" hidden>請完成所有題目後再查看結果。</p>
+</form>
+
+<script define:vars={{ ranges, flagMessage }}>
+  const forms = document.querySelectorAll('form.questionnaire');
+  forms.forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const items = form.querySelectorAll('.questionnaire__item');
+      const errorEl = form.querySelector('.questionnaire__error');
+      const resultEl = form.querySelector('.questionnaire__result');
+      const scoreEl = form.querySelector('.questionnaire__score');
+      const interpretationEl = form.querySelector('.questionnaire__interpretation');
+      const flagEl = form.querySelector('.questionnaire__flag');
+      const flagIndex = Number(form.dataset.flagIndex);
+
+      let total = 0;
+      let allAnswered = true;
+      let flagTriggered = false;
+
+      items.forEach((item, index) => {
+        const checked = item.querySelector('input[type="radio"]:checked');
+        if (!checked) {
+          allAnswered = false;
+          return;
+        }
+        const value = Number(checked.value);
+        total += value;
+        if (index === flagIndex && value > 0) {
+          flagTriggered = true;
+        }
+      });
+
+      if (!allAnswered) {
+        errorEl.hidden = false;
+        resultEl.hidden = true;
+        return;
+      }
+
+      errorEl.hidden = true;
+
+      const range = ranges.find((r) => total >= r.min && total <= r.max);
+      scoreEl.textContent = `您的總分：${total} 分`;
+      interpretationEl.textContent = range ? `${range.label}：${range.desc}` : '';
+
+      if (flagEl) {
+        flagEl.hidden = !flagTriggered;
+      }
+
+      resultEl.hidden = false;
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+</script>
+
+<style>
+  .questionnaire__list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+  }
+
+  .questionnaire__item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .questionnaire__question {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .questionnaire__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .questionnaire__option {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  .questionnaire__result {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background: var(--color-primary-light);
+    border-radius: 0.75rem;
+  }
+
+  .questionnaire__score {
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .questionnaire__error {
+    margin-top: 1rem;
+  }
+
+  .questionnaire__flag {
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+</style>

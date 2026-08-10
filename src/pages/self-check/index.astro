@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const tools = [
+  {
+    title: '憂鬱症自我檢測（PHQ-9）',
+    desc: '國際上廣泛使用的憂鬱症狀篩檢量表，共 9 題，協助初步了解近兩週的憂鬱相關症狀程度。',
+    href: '/self-check/depression-phq9/',
+  },
+  {
+    title: '焦慮症自我檢測（GAD-7）',
+    desc: '國際上廣泛使用的廣泛性焦慮症狀篩檢量表，共 7 題，協助初步了解近兩週的焦慮相關症狀程度。',
+    href: '/self-check/anxiety-gad7/',
+  },
+];
+---
+
+<BaseLayout
+  title="自我檢測量表"
+  description="提供憂鬱症（PHQ-9）、焦慮症（GAD-7）等國際通用自我檢測量表，線上填寫即時計分，完全不上傳個人資料，僅供自我覺察參考。"
+  path="/self-check/"
+  image="/images/self-check.svg"
+  jsonLd={breadcrumbSchema([
+    { name: '首頁', path: '/' },
+    { name: '自我檢測', path: '/self-check/' },
+  ])}
+>
+  <section class="section">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">首頁</a> / 自我檢測</p>
+      <h1>自我檢測量表</h1>
+      <p class="muted">
+        提供國際通用的身心科自我檢測量表，協助您初步了解自己的情緒狀態。所有量表皆在您的裝置端即時計分，
+        不會上傳或儲存任何填答資料，結果僅供自我覺察參考，不能取代專業診斷。
+      </p>
+
+      <div class="grid grid--2" style="margin-top: 2rem;">
+        {tools.map((t) => (
+          <a class="card" href={t.href}>
+            <img src="/images/self-check.svg" alt="" width="56" height="56" style="margin-bottom: 0.75rem;" />
+            <h3>{t.title}</h3>
+            <p class="muted">{t.desc}</p>
+          </a>
+        ))}
+      </div>
+
+      <p class="disclaimer" style="margin-top: 2rem;">
+        若您正處於強烈的情緒困擾中，或有自傷、輕生念頭，請立即撥打衛福部安心專線 1925（24小時），或前往鄰近醫院急診尋求協助。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

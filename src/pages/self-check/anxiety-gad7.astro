@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Questionnaire from '../../components/Questionnaire.astro';
+import { breadcrumbSchema, faqSchema, medicalWebPageSchema } from '../../lib/schema';
+
+const description = '焦慮症自我檢測（GAD-7廣泛性焦慮症量表）：線上填寫、即時計分，完全在您的瀏覽器端進行，不會上傳或儲存任何資料。僅供自我覺察參考，不能取代專業診斷。';
+
+const questions = [
+  '感覺緊張、焦慮或急躁',
+  '無法停止或控制擔心',
+  '對各種不同的事情過度擔心',
+  '難以放輕鬆',
+  '由於不安而無法安靜坐著',
+  '變得容易苦惱或易怒',
+  '感覺好像有可怕的事情會發生而感到害怕',
+];
+
+const ranges = [
+  { min: 0, max: 4, label: '極輕微', desc: '目前焦慮症狀不明顯，建議持續留意自己的身心狀態。' },
+  { min: 5, max: 9, label: '輕度', desc: '有輕度焦慮傾向，建議留意症狀變化，可嘗試正念或放鬆練習，必要時諮詢專業意見。' },
+  { min: 10, max: 14, label: '中度', desc: '焦慮症狀已達中度程度，建議尋求身心科專業評估。' },
+  { min: 15, max: 21, label: '重度', desc: '焦慮症狀嚴重，強烈建議儘速尋求身心科專業評估與治療。' },
+];
+
+const faqs = [
+  {
+    question: '這份檢測可以取代醫師診斷嗎？',
+    answer:
+      'GAD-7 是國際上廣泛使用的焦慮症狀篩檢工具，用於協助自我覺察與初步評估，但不能取代專業醫師的完整診斷。無論分數高低，若您對自己的焦慮狀態感到擔心，都建議尋求身心科專業評估。',
+  },
+  {
+    question: '填答這份問卷會被記錄或上傳嗎？',
+    answer:
+      '不會。這份問卷的計分完全在您的瀏覽器（裝置端）進行，不會將您的填答內容傳送到伺服器，也不會被本網站儲存或用於任何其他用途。',
+  },
+  {
+    question: '焦慮和一般的擔心有什麼不同？',
+    answer:
+      '一般的擔心通常針對特定事件、程度較輕、不會持續太久；焦慮症的擔憂則往往缺乏明確對象、程度較強烈，且持續時間較長，並可能伴隨心悸、肌肉緊繃等生理症狀，明顯影響日常生活功能。',
+  },
+];
+---
+
+<BaseLayout
+  title="焦慮症自我檢測（GAD-7）"
+  description={description}
+  keywords={['焦慮', '焦慮症自我檢測', 'GAD-7', '身心科']}
+  path="/self-check/anxiety-gad7/"
+  image="/images/self-check.svg"
+  jsonLd={[
+    breadcrumbSchema([
+      { name: '首頁', path: '/' },
+      { name: '自我檢測', path: '/self-check/' },
+      { name: '焦慮症自我檢測（GAD-7）', path: '/self-check/anxiety-gad7/' },
+    ]),
+    medicalWebPageSchema({
+      title: '焦慮症自我檢測（GAD-7）',
+      description,
+      path: '/self-check/anxiety-gad7/',
+      datePublished: new Date('2026-08-10'),
+      keywords: ['焦慮', '焦慮症自我檢測', 'GAD-7'],
+    }),
+    faqSchema(faqs),
+  ]}
+>
+  <section class="section">
+    <div class="container container--narrow">
+      <p class="breadcrumb"><a href="/">首頁</a> / <a href="/self-check/">自我檢測</a> / 焦慮症自我檢測（GAD-7）</p>
+      <img src="/images/self-check.svg" alt="" width="112" height="112" style="border-radius: 50%; margin-bottom: 1rem;" />
+      <h1>焦慮症自我檢測（GAD-7）</h1>
+      <p class="muted">
+        GAD-7（Generalized Anxiety Disorder 7-item scale）是國際上廣泛使用的廣泛性焦慮症狀篩檢量表，共 7 題，
+        用於協助初步了解近兩週的焦慮相關症狀程度。填答完全在您的裝置端計分，不會被上傳或紀錄。
+      </p>
+
+      <Questionnaire
+        id="gad7"
+        questions={questions}
+        maxScore={21}
+        ranges={ranges}
+      />
+
+      <p class="disclaimer" style="margin-top: 2rem;">
+        本量表僅供自我覺察與衛教參考，不能取代專業醫療診斷。若對自己的焦慮狀態感到擔心，建議尋求身心科專業評估。
+      </p>
+
+      <section aria-labelledby="faq-heading" style="margin-top: 2.5rem;">
+        <h2 id="faq-heading">常見問答</h2>
+        {faqs.map((item) => (
+          <div class="faq-item">
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </div>
+        ))}
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .container--narrow {
+    max-width: 42rem;
+  }
+</style>

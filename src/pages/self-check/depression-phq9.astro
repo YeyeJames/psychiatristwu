@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Questionnaire from '../../components/Questionnaire.astro';
+import { breadcrumbSchema, faqSchema, medicalWebPageSchema } from '../../lib/schema';
+
+const description = '憂鬱症自我檢測（PHQ-9憂鬱症篩檢量表）：線上填寫、即時計分，完全在您的瀏覽器端進行，不會上傳或儲存任何資料。僅供自我覺察參考，不能取代專業診斷。';
+
+const questions = [
+  '做事情提不起勁或沒有興趣',
+  '感覺心情低落、沮喪或絕望',
+  '難以入睡、無法一覺到天亮，或睡眠過多',
+  '覺得疲倦或沒有活力',
+  '食慾不振或吃太多',
+  '覺得自己很糟，或覺得自己很失敗，或讓自己或家人失望',
+  '對事情專注有困難，例如閱讀報紙或看電視時',
+  '動作或說話速度緩慢到別人已經察覺？或正好相反：煩躁或坐立不安、動來動去的情況更勝於平常',
+  '有不如死掉，或用某種方式傷害自己的念頭',
+];
+
+const ranges = [
+  { min: 0, max: 4, label: '極輕微', desc: '目前憂鬱症狀不明顯，建議持續留意自己的身心狀態。' },
+  { min: 5, max: 9, label: '輕度', desc: '有輕度憂鬱傾向，建議留意症狀變化，必要時可諮詢專業意見。' },
+  { min: 10, max: 14, label: '中度', desc: '憂鬱症狀已達中度程度，建議尋求身心科專業評估。' },
+  { min: 15, max: 19, label: '中重度', desc: '憂鬱症狀較為明顯，建議儘快尋求身心科專業評估與協助。' },
+  { min: 20, max: 27, label: '重度', desc: '憂鬱症狀嚴重，強烈建議儘速尋求身心科專業評估與治療。' },
+];
+
+const faqs = [
+  {
+    question: '這份檢測可以取代醫師診斷嗎？',
+    answer:
+      'PHQ-9 是國際上廣泛使用的憂鬱症狀篩檢工具，用於協助自我覺察與初步評估，但不能取代專業醫師的完整診斷。無論分數高低，若您對自己的情緒狀態感到擔心，都建議尋求身心科專業評估。',
+  },
+  {
+    question: '填答這份問卷會被記錄或上傳嗎？',
+    answer:
+      '不會。這份問卷的計分完全在您的瀏覽器（裝置端）進行，不會將您的填答內容傳送到伺服器，也不會被本網站儲存或用於任何其他用途。',
+  },
+  {
+    question: '分數多少代表需要就醫？',
+    answer:
+      '一般而言，總分達到 10 分以上，建議尋求身心科專業評估；若總分較低但症狀已持續兩週以上並影響生活功能，同樣建議就醫評估，不需要等到分數很高才求助。',
+  },
+];
+---
+
+<BaseLayout
+  title="憂鬱症自我檢測（PHQ-9）"
+  description={description}
+  keywords={['憂鬱', '憂鬱症自我檢測', 'PHQ-9', '身心科']}
+  path="/self-check/depression-phq9/"
+  image="/images/self-check.svg"
+  jsonLd={[
+    breadcrumbSchema([
+      { name: '首頁', path: '/' },
+      { name: '自我檢測', path: '/self-check/' },
+      { name: '憂鬱症自我檢測（PHQ-9）', path: '/self-check/depression-phq9/' },
+    ]),
+    medicalWebPageSchema({
+      title: '憂鬱症自我檢測（PHQ-9）',
+      description,
+      path: '/self-check/depression-phq9/',
+      datePublished: new Date('2026-08-10'),
+      keywords: ['憂鬱', '憂鬱症自我檢測', 'PHQ-9'],
+    }),
+    faqSchema(faqs),
+  ]}
+>
+  <section class="section">
+    <div class="container container--narrow">
+      <p class="breadcrumb"><a href="/">首頁</a> / <a href="/self-check/">自我檢測</a> / 憂鬱症自我檢測（PHQ-9）</p>
+      <img src="/images/self-check.svg" alt="" width="112" height="112" style="border-radius: 50%; margin-bottom: 1rem;" />
+      <h1>憂鬱症自我檢測（PHQ-9）</h1>
+      <p class="muted">
+        PHQ-9（Patient Health Questionnaire-9）是國際上廣泛使用的憂鬱症狀篩檢量表，共 9 題，
+        用於協助初步了解近兩週的憂鬱相關症狀程度。填答完全在您的裝置端計分，不會被上傳或紀錄。
+      </p>
+
+      <Questionnaire
+        id="phq9"
+        questions={questions}
+        maxScore={27}
+        ranges={ranges}
+        flagQuestionIndex={8}
+        flagMessage="您在「不如死掉或傷害自己的念頭」這一題有所勾選。若您正處於強烈的情緒困擾中，請立即撥打衛福部安心專線 1925（24小時），或前往鄰近醫院急診尋求協助。您並不孤單，專業協助能幫上忙。"
+      />
+
+      <p class="disclaimer" style="margin-top: 2rem;">
+        本量表僅供自我覺察與衛教參考，不能取代專業醫療診斷。若對自己的情緒狀態感到擔心，建議尋求身心科專業評估。
+      </p>
+
+      <section aria-labelledby="faq-heading" style="margin-top: 2.5rem;">
+        <h2 id="faq-heading">常見問答</h2>
+        {faqs.map((item) => (
+          <div class="faq-item">
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </div>
+        ))}
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .container--narrow {
+    max-width: 42rem;
+  }
+</style>

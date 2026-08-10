@@ -58,6 +58,7 @@ export const NAV_LINKS = [
   { href: '/about/', label: '醫師介紹' },
   { href: '/services/', label: '服務項目' },
   { href: '/articles/', label: '衛教文章' },
+  { href: '/self-check/', label: '自我檢測' },
   { href: '/faq/', label: '常見問答' },
   { href: '/contact/', label: '門診資訊' },
 ] as const;
