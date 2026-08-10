@@ -35,6 +35,7 @@ export function medicalOrganizationSchema() {
     name: SITE.clinicName,
     url: SITE.url,
     ...(SITE.telephone ? { telephone: SITE.telephone } : {}),
+    ...(SITE.facebook ? { sameAs: [SITE.facebook] } : {}),
     medicalSpecialty: 'Psychiatric',
     address: postalAddress(),
     areaServed: ['彰化縣'],

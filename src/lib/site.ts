@@ -17,6 +17,7 @@ export const SITE = {
     addressCountry: 'TW',
   },
   telephone: '04-7279579',
+  facebook: 'https://www.facebook.com/share/1E63xe7SZ1/?mibextid=wwXIfr',
   hours: [
     { day: '週一', time: '15:00–21:00（不休息）' },
     { day: '週二', time: '09:00–12:00' },
@@ -38,6 +39,7 @@ export const SECONDARY_CLINIC = {
   name: '和美身心醫學診所',
   role: '駐診',
   telephone: '04-7577566',
+  facebook: 'https://www.facebook.com/share/1Dg3JSzmB4/?mibextid=wwXIfr',
   address: {
     streetAddress: '和線路58號',
     addressLocality: '和美鎮',
