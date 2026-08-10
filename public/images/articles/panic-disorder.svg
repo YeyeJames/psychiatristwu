@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="恐慌症示意圖">
+  <circle cx="120" cy="120" r="118" fill="#eef5f4"/>
+  <circle cx="120" cy="120" r="118" fill="none" stroke="#d8e6e5" stroke-width="2"/>
+  <path d="M40,110 L65,110 L76,88 L88,128 L100,72 L113,132 L124,110 L138,110"
+        fill="none" stroke="#0a4f4c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="72" r="6" fill="#c9973f"/>
+  <g fill="none" stroke="#c9973f" stroke-width="6" stroke-linecap="round">
+    <path d="M150,150 A26,26 0 1 1 176,176" />
+    <path d="M170,162 L178,178 L192,172" />
+  </g>
+</svg>

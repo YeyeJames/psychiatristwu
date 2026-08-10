@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="社交焦慮症示意圖">
+  <circle cx="120" cy="120" r="118" fill="#eef5f4"/>
+  <circle cx="120" cy="120" r="118" fill="none" stroke="#d8e6e5" stroke-width="2"/>
+  <path d="M92,50 L148,50 L172,120 L68,120 Z" fill="#c9973f" opacity="0.35"/>
+  <circle cx="118" cy="150" r="20" fill="none" stroke="#0a4f4c" stroke-width="7"/>
+  <path d="M118,170 L118,196 M118,180 L100,196 M118,180 L136,196" fill="none" stroke="#0a4f4c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0a4f4c">
+    <ellipse cx="80" cy="72" rx="9" ry="6"/>
+    <ellipse cx="160" cy="72" rx="9" ry="6"/>
+  </g>
+  <circle cx="80" cy="72" r="3" fill="#eef5f4"/>
+  <circle cx="160" cy="72" r="3" fill="#eef5f4"/>
+</svg>
