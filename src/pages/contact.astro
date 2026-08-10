@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../lib/site';
+import { SITE, SECONDARY_CLINIC } from '../lib/site';
 import { breadcrumbSchema, medicalOrganizationSchema } from '../lib/schema';
 ---
 
 <BaseLayout
   title="門診資訊"
-  description="吳維哲醫師門診地點、時間與聯絡方式。"
+  description="吳維哲醫師門診地點、時間與聯絡方式，現職彰化身心醫學診所院長，並駐診和美身心醫學診所。"
   path="/contact/"
   jsonLd={[
     breadcrumbSchema([
@@ -21,17 +21,43 @@ import { breadcrumbSchema, medicalOrganizationSchema } from '../lib/schema';
       <p class="breadcrumb"><a href="/">首頁</a> / 門診資訊</p>
       <h1>門診資訊</h1>
 
-      <!-- TODO：請補充正式診所名稱、地址、電話、門診時間，並同步更新 src/lib/site.ts -->
-      <div class="card" style="max-width: 32rem;">
+      <div class="card" style="max-width: 34rem;">
+        <p class="tag">{SITE.physicianRole}</p>
         <h3>{SITE.name}</h3>
         <p><strong>地址：</strong>{SITE.address.streetAddress}，{SITE.address.addressLocality}</p>
-        <p><strong>電話：</strong>{SITE.telephone}</p>
-        <p><strong>門診時間：</strong>{SITE.openingHours}</p>
-        <p class="muted">服務地區：{SITE.region}</p>
+        <p><strong>電話：</strong>{SITE.telephone || '電話資訊確認中，請見諒'}</p>
+        <table>
+          <thead>
+            <tr><th>門診時間</th><th></th></tr>
+          </thead>
+          <tbody>
+            {SITE.hours.map((h) => (
+              <tr><td>{h.day}</td><td>{h.time}</td></tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
+      <div class="card" style="max-width: 34rem; margin-top: 1.5rem;">
+        <p class="tag">{SECONDARY_CLINIC.role}</p>
+        <h3>{SECONDARY_CLINIC.name}</h3>
+        <p><strong>地區：</strong>{SECONDARY_CLINIC.address.addressLocality}</p>
+        <table>
+          <thead>
+            <tr><th>駐診時間</th><th></th></tr>
+          </thead>
+          <tbody>
+            {SECONDARY_CLINIC.hours.map((h) => (
+              <tr><td>{h.day}</td><td>{h.time}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="muted" style="margin-top: 1.5rem;">服務地區：{SITE.region}</p>
+
       <p class="disclaimer" style="margin-top: 2rem;">
-        如有急迫身心狀況（如自傷、輕生意念），請立即撥打衛福部安心專線 1925，或前往鄰近醫院急診尋求協助。
+        如有急迫身心狀況（如自傷、輕生意念），請立即撥打衛福部安心專線 1925，或前往鄰近醫院急診尋求協助。門診時間如有調整，請以診所現場公告為準。
       </p>
     </div>
   </section>

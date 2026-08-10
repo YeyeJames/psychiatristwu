@@ -1,20 +1,30 @@
 import { SITE } from './site';
 
+function postalAddress() {
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address.streetAddress,
+    addressLocality: SITE.address.addressLocality,
+    addressRegion: SITE.address.addressRegion,
+    ...(SITE.address.postalCode ? { postalCode: SITE.address.postalCode } : {}),
+    addressCountry: SITE.address.addressCountry,
+  };
+}
+
 export function physicianSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Physician',
     name: SITE.physician,
+    jobTitle: SITE.physicianRole,
     medicalSpecialty: 'Psychiatric',
     url: SITE.url,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: SITE.address.streetAddress,
-      addressLocality: SITE.address.addressLocality,
-      addressRegion: SITE.address.addressRegion,
-      addressCountry: SITE.address.addressCountry,
+    worksFor: {
+      '@type': 'MedicalOrganization',
+      name: SITE.name,
     },
-    areaServed: ['台中市', '彰化縣'],
+    address: postalAddress(),
+    areaServed: ['彰化縣', '台中市'],
   };
 }
 
@@ -24,16 +34,10 @@ export function medicalOrganizationSchema() {
     '@type': 'MedicalOrganization',
     name: SITE.name,
     url: SITE.url,
-    telephone: SITE.telephone,
+    ...(SITE.telephone ? { telephone: SITE.telephone } : {}),
     medicalSpecialty: 'Psychiatric',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: SITE.address.streetAddress,
-      addressLocality: SITE.address.addressLocality,
-      addressRegion: SITE.address.addressRegion,
-      addressCountry: SITE.address.addressCountry,
-    },
-    areaServed: ['台中市', '彰化縣'],
+    address: postalAddress(),
+    areaServed: ['彰化縣', '台中市'],
   };
 }
 
