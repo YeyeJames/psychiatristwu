@@ -41,7 +41,8 @@ import { breadcrumbSchema, medicalOrganizationSchema } from '../lib/schema';
       <div class="card" style="max-width: 34rem; margin-top: 1.5rem;">
         <p class="tag">{SECONDARY_CLINIC.role}</p>
         <h3>{SECONDARY_CLINIC.name}</h3>
-        <p><strong>地區：</strong>{SECONDARY_CLINIC.address.addressLocality}</p>
+        <p><strong>地址：</strong>{SECONDARY_CLINIC.address.streetAddress}，{SECONDARY_CLINIC.address.addressLocality}</p>
+        <p><strong>電話：</strong>{SECONDARY_CLINIC.telephone}</p>
         <table>
           <thead>
             <tr><th>駐診時間</th><th></th></tr>

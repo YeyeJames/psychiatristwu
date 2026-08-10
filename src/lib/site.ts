@@ -9,15 +9,14 @@ export const SITE = {
   description:
     '吳維哲醫師身心科專業團隊，提供失眠、焦慮、憂鬱、自律神經失調、rTMS／TBS 腦刺激治療、自律神經檢測、兒童注意力與情緒發展等身心科／精神科專業評估與治療，服務彰化市、和美鎮地區民眾。',
   region: '彰化市・和美鎮',
-  // TODO：電話待確認補上
   address: {
     streetAddress: '民生路233號',
     addressLocality: '彰化市',
     addressRegion: '彰化縣',
-    postalCode: '',
+    postalCode: '500',
     addressCountry: 'TW',
   },
-  telephone: '',
+  telephone: '04-7279579',
   hours: [
     { day: '週一', time: '15:00–21:00（不休息）' },
     { day: '週二', time: '09:00–12:00' },
@@ -38,8 +37,13 @@ export const SITE = {
 export const SECONDARY_CLINIC = {
   name: '和美身心醫學診所',
   role: '駐診',
+  telephone: '04-7577566',
   address: {
-    addressLocality: '彰化縣和美鎮',
+    streetAddress: '和線路58號',
+    addressLocality: '和美鎮',
+    addressRegion: '彰化縣',
+    postalCode: '508',
+    addressCountry: 'TW',
   },
   hours: [
     { day: '週一', time: '09:00–12:00（早診）' },
