@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+import { breadcrumbSchema, medicalOrganizationSchema } from '../lib/schema';
+---
+
+<BaseLayout
+  title="門診資訊"
+  description="吳維哲醫師門診地點、時間與聯絡方式。"
+  path="/contact/"
+  jsonLd={[
+    breadcrumbSchema([
+      { name: '首頁', path: '/' },
+      { name: '門診資訊', path: '/contact/' },
+    ]),
+    medicalOrganizationSchema(),
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">首頁</a> / 門診資訊</p>
+      <h1>門診資訊</h1>
+
+      <!-- TODO：請補充正式診所名稱、地址、電話、門診時間，並同步更新 src/lib/site.ts -->
+      <div class="card" style="max-width: 32rem;">
+        <h3>{SITE.name}</h3>
+        <p><strong>地址：</strong>{SITE.address.streetAddress}，{SITE.address.addressLocality}</p>
+        <p><strong>電話：</strong>{SITE.telephone}</p>
+        <p><strong>門診時間：</strong>{SITE.openingHours}</p>
+        <p class="muted">服務地區：{SITE.region}</p>
+      </div>
+
+      <p class="disclaimer" style="margin-top: 2rem;">
+        如有急迫身心狀況（如自傷、輕生意念），請立即撥打衛福部安心專線 1925，或前往鄰近醫院急診尋求協助。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { breadcrumbSchema, faqSchema, medicalWebPageSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((article) => ({
+    params: { id: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const dateFormatter = new Intl.DateTimeFormat('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const jsonLd = [
+  breadcrumbSchema([
+    { name: '首頁', path: '/' },
+    { name: '衛教文章', path: '/articles/' },
+    { name: article.data.title, path: `/articles/${article.id}/` },
+  ]),
+  medicalWebPageSchema({
+    title: article.data.title,
+    description: article.data.description,
+    path: `/articles/${article.id}/`,
+    datePublished: article.data.pubDate,
+    dateModified: article.data.updatedDate,
+    keywords: article.data.keywords,
+  }),
+];
+
+if (article.data.faq.length > 0) {
+  jsonLd.push(faqSchema(article.data.faq));
+}
+---
+
+<BaseLayout
+  title={article.data.title}
+  description={article.data.description}
+  keywords={article.data.keywords}
+  path={`/articles/${article.id}/`}
+  jsonLd={jsonLd}
+>
+  <article class="section">
+    <div class="container container--article">
+      <p class="breadcrumb"><a href="/">首頁</a> / <a href="/articles/">衛教文章</a> / {article.data.title}</p>
+      <h1>{article.data.title}</h1>
+      <p class="muted">
+        {dateFormatter.format(article.data.pubDate)}
+        {article.data.updatedDate && ` · 更新於 ${dateFormatter.format(article.data.updatedDate)}`}
+        · 撰寫審閱：{article.data.author}
+      </p>
+      <div>{article.data.keywords.map((k) => <span class="tag">{k}</span>)}</div>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {article.data.faq.length > 0 && (
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">常見問答</h2>
+          {article.data.faq.map((item) => (
+            <div class="faq-item">
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </div>
+          ))}
+        </section>
+      )}
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .container--article {
+    max-width: 42rem;
+  }
+
+  .prose :global(h2) {
+    margin-top: 2rem;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.25rem;
+  }
+
+  .prose :global(li) {
+    margin-bottom: 0.4rem;
+  }
+</style>

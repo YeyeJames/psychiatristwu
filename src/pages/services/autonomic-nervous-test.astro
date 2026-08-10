@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const description = '自律神經檢測（心率變異度 HRV）介紹：如何協助評估自律神經失調、腦神經衰弱、失眠等身心症狀成因，適用對象與檢測流程說明。';
+---
+
+<BaseLayout
+  title="自律神經檢測"
+  description={description}
+  keywords={['自律神經檢測', '自律神經失調', '腦神經衰弱', 'HRV', '失眠']}
+  path="/services/autonomic-nervous-test/"
+  jsonLd={breadcrumbSchema([
+    { name: '首頁', path: '/' },
+    { name: '服務項目', path: '/services/' },
+    { name: '自律神經檢測', path: '/services/autonomic-nervous-test/' },
+  ])}
+>
+  <article class="section">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">首頁</a> / <a href="/services/">服務項目</a> / 自律神經檢測</p>
+      <h1>自律神經檢測</h1>
+      <p class="muted">透過客觀量化的檢測工具，協助釐清「自律神經失調」相關症狀的成因與嚴重程度。</p>
+
+      <h2>為什麼需要自律神經檢測？</h2>
+      <p>
+        失眠、心悸、頭暈、腸胃不適、慢性疲勞等症狀，常被籠統歸類為「自律神經失調」或「腦神經衰弱」，
+        但實際成因可能涉及焦慮、憂鬱、慢性壓力或其他生理因素。透過心率變異度（HRV）等自律神經功能檢測，
+        可以量化評估交感／副交感神經的平衡狀態，作為診斷與治療規劃的參考依據之一。
+      </p>
+
+      <h2>檢測方式</h2>
+      <p>
+        檢測過程非侵入、無痛，通常透過配戴感測器紀錄一段時間的心率變化，換算出多項自律神經功能指標，
+        搭配醫師問診結果，綜合判斷症狀成因與後續治療方向。
+      </p>
+
+      <h2>適合對象</h2>
+      <ul>
+        <li>長期失眠、淺眠、多夢，懷疑與自律神經功能相關者</li>
+        <li>反覆心悸、胸悶、頭暈，但心臟科等相關檢查未發現明顯異常者</li>
+        <li>長期處於高壓狀態，想了解身體壓力負荷程度者</li>
+      </ul>
+
+      <p class="disclaimer">
+        自律神經檢測結果須由醫師結合病史與其他檢查綜合判讀，檢測本身不能單獨作為診斷依據。
+      </p>
+    </div>
+  </article>
+</BaseLayout>

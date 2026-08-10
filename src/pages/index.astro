@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+import { physicianSchema, medicalOrganizationSchema } from '../lib/schema';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const services = [
+  {
+    title: 'rTMS／TBS 腦刺激治療',
+    desc: '非侵入性腦刺激治療，適用於憂鬱症、部分頑固型焦慮等狀況，作為藥物治療以外的選擇。',
+    href: '/services/rtms-tbs/',
+  },
+  {
+    title: '自律神經檢測',
+    desc: '透過心率變異度等檢測評估自律神經功能，協助釐清失眠、心悸、腸胃不適等身心症狀成因。',
+    href: '/services/autonomic-nervous-test/',
+  },
+  {
+    title: '心理治療與正念',
+    desc: '針對焦慮、憂鬱、壓力調適提供結構化心理治療與正念訓練，藥物與非藥物並重。',
+    href: '/services/psychotherapy/',
+  },
+  {
+    title: '兒童身心科評估與治療',
+    desc: '注意力不足過動症（ADHD）、拒學症、情緒發展評估，結合兒童職能治療與心理治療資源。',
+    href: '/services/child-therapy/',
+  },
+];
+
+const keywordCloud = [
+  '身心科', '精神科', '失眠', '焦慮', '憂鬱', '自律神經失調', '腦神經衰弱',
+  '躁鬱症', '思覺失調症', '失智症', '大腦保健', '記憶力下降', 'rTMS', 'TBS',
+  '自律神經檢測', '心理治療', '正念', '注意力不足', '過動', '兒童職能治療',
+  '兒童心理治療', '拒學症', '強迫症',
+];
+---
+
+<BaseLayout
+  title={SITE.name}
+  description={SITE.description}
+  keywords={keywordCloud}
+  path="/"
+  jsonLd={[physicianSchema(), medicalOrganizationSchema()]}
+>
+  <section class="hero section">
+    <div class="container hero__inner">
+      <div>
+        <p class="tag">台中・彰化 身心科／精神科</p>
+        <h1>吳維哲醫師 身心科專業門診</h1>
+        <p class="hero__lead">
+          提供失眠、焦慮、憂鬱、自律神經失調等成人身心科評估與治療，以及注意力不足過動症（ADHD）、拒學症等兒童身心科服務，並提供
+          rTMS／TBS 腦刺激治療與自律神經檢測，協助台中、彰化地區民眾找到合適的身心健康照護方案。
+        </p>
+        <div class="hero__cta">
+          <a class="btn" href="/contact/">預約門診資訊</a>
+          <a class="btn btn--outline" href="/services/">了解服務項目</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>服務項目</h2>
+      <p class="muted">從藥物治療、非侵入性腦刺激治療到心理治療與正念訓練，依個別狀況規劃合適方案。</p>
+      <div class="grid grid--2">
+        {services.map((s) => (
+          <a class="card" href={s.href}>
+            <h3>{s.title}</h3>
+            <p class="muted">{s.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <h2>最新衛教文章</h2>
+      <div class="grid grid--3">
+        {articles.map((article) => (
+          <a class="card" href={`/articles/${article.id}/`}>
+            <h3>{article.data.title}</h3>
+            <p class="muted">{article.data.description}</p>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top: 1.5rem;"><a href="/articles/">查看所有衛教文章 →</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>關注主題</h2>
+      <div>
+        {keywordCloud.map((k) => <span class="tag">{k}</span>)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(180deg, var(--color-primary-light), #fff);
+  }
+
+  .hero__inner {
+    max-width: 46rem;
+  }
+
+  .hero__lead {
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+  }
+
+  .hero__cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+</style>

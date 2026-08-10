@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const description = 'rTMS（重複經顱磁刺激）與 TBS（θ波脈衝刺激）腦刺激治療介紹：適應症、治療流程與常見問題，適用於憂鬱症等身心科治療選擇。';
+---
+
+<BaseLayout
+  title="rTMS／TBS 腦刺激治療"
+  description={description}
+  keywords={['rTMS', 'TBS', '憂鬱症', '腦刺激治療', '身心科']}
+  path="/services/rtms-tbs/"
+  jsonLd={breadcrumbSchema([
+    { name: '首頁', path: '/' },
+    { name: '服務項目', path: '/services/' },
+    { name: 'rTMS／TBS 腦刺激治療', path: '/services/rtms-tbs/' },
+  ])}
+>
+  <article class="section">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">首頁</a> / <a href="/services/">服務項目</a> / rTMS／TBS 腦刺激治療</p>
+      <h1>rTMS／TBS 腦刺激治療</h1>
+      <p class="muted">非侵入性腦刺激技術，透過調節特定腦區的神經活性，作為藥物治療以外的輔助或替代選項。</p>
+
+      <h2>什麼是 rTMS 與 TBS？</h2>
+      <p>
+        rTMS（重複經顱磁刺激，Repetitive Transcranial Magnetic Stimulation）利用磁場刺激大腦特定區域的神經活動，
+        是一種不需開刀、不需麻醉的非侵入性治療技術。TBS（Theta Burst Stimulation，θ波脈衝刺激）則是 rTMS 的一種改良模式，
+        以更短的治療時間達到類似的神經調節效果。
+      </p>
+
+      <h2>適合對象</h2>
+      <ul>
+        <li>藥物治療反應不佳或副作用難以耐受的憂鬱症患者</li>
+        <li>希望搭配藥物治療、尋求非藥物輔助方案的個案</li>
+        <li>經專科醫師評估後，確認無明顯治療禁忌症者（例如顱內金屬植入物、癲癇病史等，須經評估）</li>
+      </ul>
+
+      <h2>治療流程概觀</h2>
+      <ol>
+        <li>門診評估：了解病史、症狀嚴重度，確認是否適合接受治療</li>
+        <li>治療規劃：依個別狀況安排療程頻率與總次數</li>
+        <li>療程執行：每次治療約數十分鐘，過程中維持清醒、無需麻醉</li>
+        <li>追蹤評估：定期回診評估治療反應並調整計畫</li>
+      </ol>
+
+      <h2>常見問題</h2>
+      <div class="faq-item">
+        <h3>rTMS／TBS 治療會痛嗎？</h3>
+        <p>多數患者僅感受到頭皮輕微叩擊感或些微不適，治療期間全程清醒，不需麻醉。</p>
+      </div>
+      <div class="faq-item">
+        <h3>需要治療幾次才會有效果？</h3>
+        <p>療程次數依個別病情與醫師評估而定，效果出現時間因人而異，需與主治醫師討論預期時程。</p>
+      </div>
+
+      <p class="disclaimer">
+        本頁面僅提供一般性衛教資訊，實際是否適合接受 rTMS／TBS 治療，需經專科醫師評估病史與現況後決定，請勿自行判斷。
+      </p>
+    </div>
+  </article>
+</BaseLayout>
