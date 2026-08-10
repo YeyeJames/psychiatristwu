@@ -11,6 +11,8 @@ interface Props {
   path?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
+  /** Pass true when `title` is already a complete page title (e.g. the homepage). */
+  titleIsFull?: boolean;
 }
 
 const {
@@ -20,10 +22,11 @@ const {
   path = '/',
   jsonLd,
   noindex = false,
+  titleIsFull = false,
 } = Astro.props;
 
 const canonicalURL = new URL(path, SITE.url).toString();
-const pageTitle = title === SITE.name ? title : `${title }｜${SITE.shortName}`;
+const pageTitle = titleIsFull ? title : `${title}｜${SITE.shortName}`;
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
@@ -39,7 +42,7 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:site_name" content={SITE.shortName} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />

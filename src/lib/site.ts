@@ -1,6 +1,7 @@
 export const SITE = {
   url: 'https://www.drwu-mindcare.com',
-  name: '彰化身心醫學診所',
+  // 與 Google 商家檔案登記名稱一致，供本地 SEO NAP 一致性使用
+  clinicName: '好事彰化身心醫學診所',
   shortName: '吳維哲醫師',
   physician: '吳維哲 醫師',
   physicianRole: '現職 院長',
@@ -8,9 +9,9 @@ export const SITE = {
   description:
     '吳維哲醫師身心科專業團隊，提供失眠、焦慮、憂鬱、自律神經失調、rTMS／TBS 腦刺激治療、自律神經檢測、兒童注意力與情緒發展等身心科／精神科專業評估與治療，服務彰化市、和美鎮及鄰近台中地區民眾。',
   region: '彰化・鄰近台中',
-  // TODO：電話待確認補上；地址路名「名生路」請與本人確認拼寫是否正確
+  // TODO：電話待確認補上
   address: {
-    streetAddress: '名生路233號',
+    streetAddress: '民生路233號',
     addressLocality: '彰化市',
     addressRegion: '彰化縣',
     postalCode: '',
@@ -24,6 +25,13 @@ export const SITE = {
     { day: '週四', time: '15:00–18:00' },
     { day: '週五', time: '15:00–18:00' },
     { day: '週六、週日', time: '休診' },
+  ],
+  education: [
+    '國立陽明大學醫學系畢業',
+    '台中榮民總醫院 精神部住院醫師、總醫師',
+    '敦仁醫院 主治醫師',
+    '清濱醫院 主治醫師',
+    '梧棲明德醫院 主治醫師',
   ],
 } as const;
 

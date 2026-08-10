@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../lib/site';
+import { SITE, SECONDARY_CLINIC } from '../lib/site';
 import { physicianSchema, breadcrumbSchema } from '../lib/schema';
 
 const description = '吳維哲醫師的專業背景與診療理念介紹，專長領域涵蓋成人身心科（失眠、焦慮、憂鬱、自律神經失調）與兒童身心科（注意力不足過動症、拒學症）。';
@@ -23,15 +23,13 @@ const description = '吳維哲醫師的專業背景與診療理念介紹，專�
       <div class="about-grid">
         <div>
           <h2>{SITE.physician}</h2>
-          <p class="muted">身心科／精神科專科醫師・{SITE.physicianRole} {SITE.name}</p>
-          <p class="muted">另駐診彰化縣和美鎮「和美身心醫學診所」</p>
+          <p class="muted">身心科／精神科專科醫師・{SITE.physicianRole} {SITE.clinicName}</p>
+          <p class="muted">另駐診{SECONDARY_CLINIC.address.addressLocality}「{SECONDARY_CLINIC.name}」</p>
 
-          <!-- TODO：請補充正式學經歷、專科證書字號等資訊 -->
           <h3>學歷與專科訓練</h3>
           <ul>
-            <li>請填入畢業校系（醫學系）</li>
-            <li>請填入精神科／身心科專科醫師訓練機構</li>
-            <li>精神科專科醫師證書字號：請填入</li>
+            {SITE.education.map((item) => <li>{item}</li>)}
+            <li>{SITE.physicianRole}：{SITE.clinicName}</li>
           </ul>
 
           <h3>專長領域</h3>

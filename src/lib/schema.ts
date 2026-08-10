@@ -21,7 +21,7 @@ export function physicianSchema() {
     url: SITE.url,
     worksFor: {
       '@type': 'MedicalOrganization',
-      name: SITE.name,
+      name: SITE.clinicName,
     },
     address: postalAddress(),
     areaServed: ['彰化縣', '台中市'],
@@ -32,7 +32,7 @@ export function medicalOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'MedicalOrganization',
-    name: SITE.name,
+    name: SITE.clinicName,
     url: SITE.url,
     ...(SITE.telephone ? { telephone: SITE.telephone } : {}),
     medicalSpecialty: 'Psychiatric',
@@ -93,7 +93,7 @@ export function medicalWebPageSchema(opts: {
     },
     publisher: {
       '@type': 'MedicalOrganization',
-      name: SITE.name,
+      name: SITE.clinicName,
       url: SITE.url,
     },
   };
